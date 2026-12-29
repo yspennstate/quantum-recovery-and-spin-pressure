@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "Holder": 420,
+    "Petz self-adjoint": 276,
+    "Petz witness actual norm": 276,
+    "Weyl normalized": 42,
+    "active set vs dual": 420,
+    "adaptive continuity": 276,
+    "all subsets first": 1005,
+    "all subsets second": 1005,
+    "bin mass": 1680,
+    "blind projection order": 276,
+    "canonical HS": 276,
+    "channel trace": 276,
+    "converse samples": 276,
+    "endpoint reduction": 420,
+    "flat spectrum": 141,
+    "identity component": 276,
+    "one endpoint": 420,
+    "operator comparison": 276,
+    "pressure perturbation": 840,
+    "rank perturbation": 210,
+    "spectra": 276,
+    "tensor budget": 420,
+    "tilt identity": 1680,
+    "tilted loss": 1680,
+    "two ranks": 1680,
+    "witness feasible": 3216
+  },
+  "dimensions_d_b_c": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      4,
+      2
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      4,
+      3
+    ],
+    [
+      2,
+      6,
+      4
+    ],
+    [
+      4,
+      4,
+      8
+    ],
+    [
+      3,
+      6,
+      9
+    ],
+    [
+      4,
+      6,
+      3
+    ],
+    [
+      3,
+      5,
+      5
+    ],
+    [
+      3,
+      6,
+      18
+    ]
+  ],
+  "numpy": "2.5.5",
+  "scope": "Finite numerical controls only",
+  "seed": 872910,
+  "worst_residuals": {
+    "Petz self-adjoint": 6.89e-16,
+    "active set vs dual": 3.33e-16,
+    "canonical HS": 1.78e-15,
+    "channel trace": 1.25e-15,
+    "flat spectrum": 4.44e-16,
+    "identity component": 9.81e-16,
+    "tilt identity": 2.22e-16
+  }
+}

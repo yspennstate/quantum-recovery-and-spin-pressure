@@ -1,0 +1,550 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.13in,textheight=8.62in]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantum recovery, entanglement distillation and the pressure of a spin system},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\title{\Large Quantum recovery, entanglement distillation\\and the pressure of a spin system}
+\author{Yitzchak Shmalo\thanks{Work in research partnership with Axia (BRAG Research Partnership).}\\[3pt]
+{\small Einstein Institute of Mathematics and the Rachel and Selim Benin}\\[-2pt]
+{\small School of Computer Science and Engineering, The Hebrew University of Jerusalem}\\[-2pt]
+{\small Jerusalem, Israel}}
+\date{\small 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Haar Hayden--Preskill model the optimal recovery score is, up to universal factors, the larger of the blind guessing score and the one-shot distillation fidelity of the initial entangled pair at a prescribed rank. With high probability a single draw works for every choice of Schmidt weights in a fixed basis. The Petz decoder attains the comparison for the diamond score and Bell fidelity. For finite-range quantum spin systems we determine the recovery exponent from the pressure, with a logarithmic error in the log score on a chain and a surface-order error in higher dimensions. A partial swap of two copies gives a lower bound on the Gibbs mass of a spectral window. For independent spins we compute the worst loss in the rank estimate up to a vanishing error. The bound holds through phase coexistence and allows the local couplings to be selected after the draw. A finite grid of ranks recovers pressure differences to the same accuracy per site. In the square-lattice Potts model with at least five colours the latent heat gives the length of an affine interval in the recovery exponent.
+\end{abstract}
+
+\section{A comparison of two operational tasks}\label{sec:model}
+
+Hayden and Preskill~\cite{HP} asked how quickly an observer can recover a diary from the radiation of a scrambling black hole. When recovery fails asymptotically, the score can be exponentially small. An estimate with vanishing additive error can then lose its entire leading order. We compare the score at finite dimensions with a different task, concentration of the entanglement that was present \emph{before} scrambling.
+
+\begin{definition}[Recovery experiment]\label{def:exp}
+The diary $A$, old system $B$, remnant $C$ and new radiation $R$ have dimensions $d,b,c,r$, respectively. Set
+\begin{equation}\label{dim}
+ N=db=cr,\qquad n=dc,\qquad L=n/r=b(d/r)^2.
+\end{equation}
+Initially $BB'$ is in the pure state $\sum_{j=1}^b\sqrt{\lambda_j}|j,j\rangle$, with $\lambda_j\ge0$ and $\sum_j\lambda_j=1$. A Haar unitary $U:AB\to CR$ acts on $AB$. Tracing out $C$ gives the channel $\cN:A\to B'R$. A decoder $\cD:B'R\to A$ may depend on $U$ and the initial state.
+\end{definition}
+
+\begin{definition}[Scores]\label{def:scores}
+For $T=\cD\cN$ and a unit vector $\psi$ on $A' A$ with $\dim A'=d$, write
+$f(\psi)=\langle\psi|(\id\otimes T)(|\psi\rangle\langle\psi|)|\psi\rangle$.
+Let $F_B$ be $f$ at a normalized Bell vector, $F_W=\min_\psi f(\psi)$ and $F_\diamond=1-\frac12\|T-\id\|_\diamond$. A star denotes the maximum over all decoders, taken separately for each score. Projection onto the input vector gives $F_\diamond\le F_W\le F_B$.
+\end{definition}
+
+\begin{definition}[Distillation functional]\label{def:phi}
+For $L>0$ put
+\begin{equation}\label{phi}
+ \Phi_L(\lambda)=\max\left\{\sum_j\sqrt{\lambda_j}z_j:
+ z_j\ge0,\quad \sum_jz_j^2\le1,\quad \sqrt L\max_j z_j\le1\right\}.
+\end{equation}
+\end{definition}
+
+For integer $L$, $\Phi_L^2$ is exactly the optimal fidelity for converting $BB'$ by local operations and classical communication to a maximally entangled state of rank $L$. This is the pure-state distillation norm formula of Regula, Fang, Wang and Gu~\cite[Theorem~15]{RFWG}, with its dual vector divided by $\sqrt L$. Zero padding allows $L>b$. Formula~\eqref{phi} interpolates the rank and gives $\Phi_L=1$ for $L\le1$.
+
+\begin{theorem}[One-shot comparison]\label{th:main}
+Fix dimensions satisfying~\eqref{dim} and the preparation basis in Definition~\ref{def:exp}. With probability at least $1-2e^{-20d\sqrt b}$, simultaneously for all choices of the probability vector $\lambda$,
+\begin{equation}\label{main}
+ C_0^{-1}\max\{d^{-2},\Phi_L^2\}
+ \le F_\diamond(\cP)\le F_\diamond^*=F_W^*\le F_B^*
+ \le C_0\max\{d^{-2},\Phi_L^2\}
+\end{equation}
+for an absolute constant $C_0$, where $\cP$ is the Petz decoder for the maximally mixed diary.
+\end{theorem}
+
+For a flat spectrum on $h$ levels, $\Phi_L^2=\min(1,h/L)$. For a general spectrum, the proof builds a decoder from a maximizing vector in~\eqref{phi}. A concentration estimate on all subsets of old levels ensures that the map is a contraction after rescaling. In the converse, testing only a fixed remnant state would miss the optimization over decoders. A weighted partial trace controls all remnant states at once.
+
+Barnum and Knill~\cite{BK} studied near-optimal reversal, and Zhao and Xu~\cite{ZX} give the polar implementation of the Petz map. The earlier work~\cite{YS} studies additive limits of recovery via partial traces. Here the comparison is multiplicative down to the blind score, including when the weights depend on the scrambling unitary. Section~\ref{sec:adaptive} treats changing eigenvectors. The strong converse for pure-state concentration of independent copies is classical~\cite{HKMMW}. We use the comparison to pass from concentration to recovery and then to interacting spin systems. No assumption of a local scrambling dynamics or a gravitational field equation is made.
+
+\section{Uniform control over decoders}\label{sec:proof}
+
+Use $a,i,j,v$ for bases in $C,A,B,R$. The following matrices have $n$ columns indexed by $a,i$ and $br$ rows indexed by $j,v$:
+\begin{equation}\label{H}
+ S_{jv,ai}=\sqrt{N/n}\,U_{av,ij},\qquad
+ H_{jv,ai}=\sqrt{L\lambda_j}\,S_{jv,ai}
+ =\sqrt{c\lambda_j}\,U_{av,ij}.
+\end{equation}
+Diagonal row weights indexed by $j$ are repeated $r$ times. Write $H_a$ for the $d$ columns with first index $a$. The matrices $H_a/\sqrt c$ are Kraus operators of $\cN$. For any nonnegative vector $w$ on the old levels, write $S_w=\operatorname{diag}(\sqrt{L}w_j)S$. Orthogonality of the columns of $U$ gives
+\begin{equation}\label{iso}
+ \frac1c\Tr_C\big(S_w^* H\big)
+ =\left(\sum_j w_j\sqrt{\lambda_j}\right)I_d.
+\end{equation}
+In particular $\|H\|_{\HS}^2=n$. All matrix norms with subscript $1$ or $\HS$ use unnormalized trace.
+
+\begin{lemma}[One event for all diagonal weights]\label{lem:net}
+Except on a set of Haar measure at most $2e^{-20d\sqrt b}$, the following inequalities hold simultaneously for every nonnegative diagonal row weight $D=\operatorname{diag}(D_j)$. Write $u=\Tr D/n=\sum_j D_j/L$ and $M=\max_jD_j$. Then
+\begin{equation}\label{T}
+ \|D^{1/2}S\|_{\op}\le30\sqrt{u+M},\qquad
+ \left\|\frac1d\Tr_A(S^*DS)\right\|_{\op}^{1/2}
+ \le30\sqrt{u+M/d^2}.
+\end{equation}
+In particular $\|S_z\|_{\op}\le43$ for every feasible $z$ in~\eqref{phi}.
+\end{lemma}
+\begin{proof}
+First take $D=P_J$, projection on an arbitrary set $J$ of $j\ge1$ old levels, with the full radiation multiplicity. For a real $\ell$-Lipschitz function of a Haar unitary in Hilbert--Schmidt distance, Meckes and Meckes~\cite[Corollary~17]{MM} bound the upper tail at deviation $x$ from its mean by $\exp(-Nx^2/(12\ell^2))$.
+
+For a fixed unit vector $y\in\C^n$, the random norm $\|P_JSy\|$ has second moment $j/L$ and Lipschitz constant at most $\sqrt{N/n}$. Indeed, the entries of $U$ have covariance $N^{-1}$ times the identity, and rearrangement preserves the Hilbert--Schmidt norm. For a fixed unit vector $w\in\C^c$, the second norm to consider is
+\[
+ d^{-1/2}\|P_JS(w\otimes I_d)\|_{\HS}.
+\]
+Its square is the quadratic form of the partial trace in~\eqref{T} on $w$. Its second moment is again $j/L$, and its Lipschitz constant is at most $\sqrt{N/(nd)}$ because $w\otimes I_d$ is an isometry.
+
+In the first test take deviation $14\sqrt{1+j/L}$, in the second $14\sqrt{d^{-2}+j/L}$. A half-net on the complex unit sphere of dimension $m$ uses at most $5^{2m}$ points by shrinking a packing into a ball. The supremum of the norm of a linear map on the sphere is at most twice its supremum on that net. In the two tests use $m=n,c$, respectively. Both means are at most $\sqrt{j/L}$. Since $196/12-2\log5>13$, the probabilities of violating the two bounds are at most
+\[
+ e^{-13n-13rj},\qquad e^{-13c-13drj},
+\]
+using $n/L=r$ and $cd^2/L=dr$.
+
+It matters that the exponent grows with the number of selected levels. Summing the first bound over all nonempty subsets gives at most
+\[
+ e^{-13n-10r}(1+e^{-3r})^b\le e^{-12n-10r}
+\]
+since $b=nr/d^2$. The second sum is at most $e^{-12c-10dr}$ since $b=cr/d$. Both $nr$ and $cdr$ equal $d^2 b$, which gives the claimed exceptional probability.
+
+Square both inequalities and read them in positive operator order. Now integrate over the projections $P_{\{j:D_j>v\}}$ for $0\le v<M$. Their integral is $D$ and the integral of the selected cardinality divided by $L$ is $u$. This proves~\eqref{T}. For $D_j=Lz_j^2$ we have $u\le1$ and $M\le1$, so $30\sqrt2<43$ suffices.
+\end{proof}
+
+\begin{lemma}[Self-adjoint channels]\label{lem:floor}
+If $T$ in Definition~\ref{def:scores} is Hilbert--Schmidt self-adjoint, then $F_\diamond=F_W$. For any channel $\cN$ on a $d$-dimensional input and its Petz decoder $\cP$ for the maximally mixed input, this equality holds and $F_\diamond(\cP)\ge d^{-2}$. The bound is attained for a channel discarding its input.
+\end{lemma}
+\begin{proof}
+Trace preservation and self-adjointness imply unitality. The Schwarz inequality $T(X)^*T(X)\le T(X^*X)$ shows that $T$ is a Hilbert--Schmidt contraction. Consequently $J=\id\otimes(\id-T)$ is positive semidefinite as an operator on the Hilbert--Schmidt space of reference and diary operators. For a rank-one projector $P$, $J(P)$ is traceless and has at most one positive eigenvalue, being $P$ minus a state. Thus, writing $Q$ for rank-one projectors on the same space,
+\[
+ \tfrac12\|J(P)\|_1=\max_Q\langle Q,J(P)\rangle
+ \le\max_Q\langle Q,J(Q)\rangle=1-F_W
+\]
+by Cauchy--Schwarz for the form defined by $J$. Equality holds after maximizing over $P$ by taking $P=Q$. The pure-state characterization of channel distance~\cite[Chapter~3]{Watrous} gives $F_\diamond=F_W$.
+
+Now set $Y=\cN(I_d)$ and take inverses on its support. Every output operator is supported there by the Kraus expansion. The Petz composite
+\[
+ T(X)=\cN^*\big(Y^{-1/2}\cN(X)Y^{-1/2}\big)
+\]
+is positive semidefinite in the Hilbert--Schmidt inner product, since
+$\langle X,T(X)\rangle=\|Y^{-1/4}\cN(X)Y^{-1/4}\|_{\HS}^2$.
+As $T(I_d)=I_d$, it follows that $\Pi\le T$ in Hilbert--Schmidt operator order, with $\Pi(X)=\Tr(X)I_d/d$ the orthogonal projection onto scalars. Tensoring this order by the identity on the reference operator space gives
+\[
+ \langle P,(\id\otimes T)(P)\rangle\ge\tfrac1d\Tr[(\Tr_A P)^2]\ge d^{-2}.
+\]
+For the discarding channel the composite is $\Pi$, whose Bell score is $d^{-2}$.
+\end{proof}
+
+\begin{lemma}[Picozzi~{\cite[Eq.~(3)]{Picozzi}}]\label{lem:opt}
+For any finite-dimensional input channel, $F_\diamond^*=F_W^*$.
+\end{lemma}
+\begin{proof}
+Fix a decoder and let $A_j$ be the Kraus operators of its composite $T$. By purification, $F_W$ is the squared distance from zero to the compact convex set of vectors $(\Tr\rho A_j)_j$ as $\rho$ ranges over diary states. Let $z$ be a nearest vector and $k=\|z\|$. If $k=0$ there is nothing to prove for this decoder. Otherwise the projection inequality gives
+$\operatorname{Re}\sum_j\overline z_j\Tr(\rho A_j)\ge k^2$ for every $\rho$. Thus $K=\sum_j\overline z_j A_j/k$ has Hermitian part at least $kI$, so $\|Kx\|\ge k\|x\|$. It is a Kraus operator after a unitary change of Kraus coordinates. Postcomposing the decoder by the adjoint of its polar unitary gives a composite channel with Kraus operator $kI\le |K|\le I$.
+
+For any unit input $\psi$ with reference and test unit vector $\xi$, put $t=|\langle\xi,\psi\rangle|$. Since $\|I-|K|\|_{\op}\le1-k$, the expectation on $\xi$ of the input projector minus the new output is at most
+$t^2-(t-1+k)_+^2\le1-k^2$.
+This difference is traceless with at most one positive eigenvalue, hence its half trace norm is at most $1-k^2$. Thus the new $F_\diamond$ is at least the old $F_W$. Maximizing and using Definition~\ref{def:scores} proves equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, lower bounds]
+Take a maximizer $z$, zero on levels with $\lambda_j=0$, and put $W=S_z$. On the event of Lemma~\ref{lem:net}, $W^*/43$ is a contraction from $B'R$ to $C\otimes A$. Apply it, trace over $C$, and complete the resulting trace-nonincreasing map to a channel by preparing a fixed state on failure. Among the composite Kraus operators are $W_a^*H_{a'}/(43\sqrt c)$ for $1\le a,a'\le c$. A unitary change of Kraus basis singles out the normalized sum of the diagonal blocks. By~\eqref{iso} this operator is $(\Phi_L/43)I_d$. Thus the channel is a convex mixture with the identity of weight $\Phi_L^2/1849$. The blind decoder that returns $I_d/d$ gives weight $d^{-2}$ by averaging over the $d^2$ shift and phase unitaries.
+
+For the Petz assertion write $H=V|H|$ in polar form. The decoder applies $V^*$ on the output support and discards $C$, with a trace-preserving completion elsewhere. This follows directly from $\cN(I_d)=HH^*/c$ and the transpose channel formula. The same diagonal sum now gives the positive contraction $K=\Tr_C|H|/c$. On rows where $z_j>0$ let $J$ be the restriction of $H$ and $D_0=\operatorname{diag}(\sqrt{\lambda_j}/z_j)$. Since $JJ^*\le1849D_0^2$, inverse square root comparison gives
+\[
+ |H|\ge |J|=\lim_{\varepsilon\downarrow0}J^*(JJ^*+\varepsilon I)^{-1/2}J
+ \ge \tfrac1{43}J^*D_0^{-1}J=\tfrac1{43}W^*H.
+\]
+Here we used operator monotonicity of the square root and order reversal by inversion. Thus $K\ge kI$ for $k=\Phi_L/43$.
+
+For any unit input $\psi$ with reference, the diagonal Kraus component alone contributes $|\langle\psi,(I\otimes K)\psi\rangle|^2\ge k^2$ to its overlap. Lemma~\ref{lem:floor} gives $F_\diamond(\cP)=F_W(\cP)\ge\max\{d^{-2},\Phi_L^2/1849\}$. Lemma~\ref{lem:opt} gives the equality of the two optimized scores.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bound]
+Stack the decoder Kraus operators $D_\ell$ into an isometry $V_D$. By the Bell overlap formula and duality of the Euclidean norm,
+\begin{align*}
+ \sqrt{F_B}
+ &=\frac1{d\sqrt c}\max_{\|\omega\|_{\HS}=1}
+ \left|\sum_{\ell,a}\overline{\omega_{\ell a}}\Tr(D_\ell H_a)\right|\\
+ &\le \frac1{d\sqrt c}\max_{\|\omega\|_{\HS}=1} \|H(\omega^*\otimes I_d)\|_1
+ \le \sup_{q\ge0,\ \Tr q^2=c}\frac{\|H Q\|_1}{n},
+ \qquad Q=q\otimes I_d .
+\end{align*}
+The first inequality cycles the trace and uses $\|V_D\|_{\op}=1$. The second uses $q=\sqrt c(\omega^*\omega)^{1/2}$, since a matrix and its right polar reduction have the same product with their adjoints.
+
+Relabel the old levels so that $\lambda_1\ge\cdots\ge\lambda_b$. This can be done after the draw because Lemma~\ref{lem:net} controls every subset. Put $k=\min(b,\lfloor L\rfloor)$, $a=\min(b,\lfloor L/d^2\rfloor)$ and set
+\[
+ A_0=L^{-1/2}\sum_{j\le k}\sqrt{\lambda_j},
+ \qquad B_0^2=\sum_{j>k}\lambda_j.
+\]
+Both $A_0\le\Phi_L$ and $B_0\le 2\Phi_L$. For the first use the constant witness $L^{-1/2}$ on the first $k$ levels. If $B_0>0$ and $L\lambda_{k+1}\le B_0^2$, use $z_j=\sqrt{\lambda_j}/B_0$ on the tail. If $B_0=0$ the estimate is trivial. In the remaining case $k\ge1$, $k\ge L/2$ and $A_0\ge k\sqrt{\lambda_{k+1}/L}>B_0/2$.
+
+Split $H$ into three row groups, padding with zeros. The group $j>k$ contributes at most $B_0$ by Hilbert--Schmidt Cauchy--Schwarz, since $\|H_{>k}\|_{\HS}^2=nB_0^2$ and $\|Q\|_{\HS}^2=n$. For $j\le a$ write $H_{\le a}=D_1 S$ with $D_1$ equal to $\sqrt{L\lambda_j}$ on the group and zero elsewhere. Put $P$ equal to the group projection. Then
+\[
+ \frac{\|H_{\le a} Q\|_1}n
+ \le\frac{\|D_1\|_{\HS}}{\sqrt n}\frac{\|P S Q\|_{\HS}}{\sqrt n}
+ \le30(\sqrt{a/L}+1/d)\le60/d
+\]
+by~\eqref{T} with $D=P$. Indeed for every $D\ge0$, $\|D^{1/2} S Q\|_{\HS}^2/n$ is the trace pairing of $q^2/c$ with the partial trace in~\eqref{T}.
+
+For the remaining group $a<j\le k$, take $D_2$ equal to $\sqrt{L\lambda_j}$ there and zero elsewhere. Then $u\le A_0$ and $M/d^2\le2A_0$. For a nonempty group, the latter follows from the first $a$ terms of $A_0$ if $a\ge1$, using $L/d^2<a+1\le2a$. If $a=0$ use the first term and $L<d^2$. Hence by~\eqref{T}
+\[
+ \frac{\|D_2 S Q\|_1}n
+ \le \frac{\|D_2^{1/2}\|_{\HS}}{\sqrt n}
+ \frac{\|D_2^{1/2} S Q\|_{\HS}}{\sqrt n}
+ \le30(1+\sqrt2)A_0.
+\]
+Since $(60+30(1+\sqrt2)+2)^2<20000$, summing and squaring proves~\eqref{main}, for instance with $C_0=20000$.
+\end{proof}
+
+\section{The cost of cutting the spin system}\label{sec:therm}
+
+Consider a quantum spin system on $\mathbb Z^s$ with single-site dimension $q\ge2$. On a cube $\Lambda$ take the sum $G_\Lambda$ of translates of a fixed finite list of bounded self-adjoint interactions of finite range, with free boundary. Write $V=|\Lambda|$, $b=q^V$ and
+\begin{equation}\label{press}
+ Z_\Lambda(u)=\Tr e^{-uG_\Lambda},\qquad
+ p(u)=\lim_{\Lambda\uparrow\mathbb Z^s}V^{-1}\log Z_\Lambda(u).
+\end{equation}
+The Schmidt weights are the eigenvalues of $e^{-\beta G_\Lambda}/Z_\Lambda(\beta)$ for $\beta>0$. The interactions need not commute. Temperature enters through the preparation. The unitary is Haar on the full input space. Put
+\begin{equation}\label{exp}
+ P_\beta(t)=(1+t)p\left(\frac{\beta}{1+t}\right)-p(\beta),
+ \qquad E_\beta(x)=\max_{0\le t\le1}\{tx-P_\beta(t)\}.
+\end{equation}
+For $t>0$, $P_\beta(t)$ is $t$ times the thermodynamic R\'enyi entropy density of order $1/(1+t)$. Define the error scale
+\[
+ B_s(V)=
+ \begin{cases}
+ \log(2+V),&s=1,\\
+ V^{1-1/s},&s\ge2.
+ \end{cases}
+\]
+
+\begin{theorem}[Recovery at finite volume]\label{th:therm}
+For every $L>0$, uniformly in $L$,
+\begin{equation}\label{rankrate}
+ 0\le -\log\Phi_L^2-E_{\Lambda,\beta}(\log L)\le C B_s(V),
+ \qquad
+ E_{\Lambda,\beta}(a)=V E_\beta(a/V)+O(B_s(V)),
+\end{equation}
+where $E_{\Lambda,\beta}$ is defined by replacing $p$ in~\eqref{exp} by the finite-volume pressure per site, evaluating at $a/V$, and multiplying by $V$.
+For dimensions satisfying~\eqref{dim}, the following holds on the event of Theorem~\ref{th:main} for each optimized score and each Petz score $F$:
+\begin{equation}\label{rate}
+ -\log F=\min\{2\log d,\ V E_\beta(V^{-1}\log L)\}+O(B_s(V)).
+\end{equation}
+Constants may depend on the interaction list, $q$, $s$ and an upper bound for $\beta$, but are independent of the four dimensions. If $V^{-1}\log d\to\delta$ and $V^{-1}\log L\to x$ are finite, then almost surely
+\[
+ -V^{-1}\log F\longrightarrow\min\{2\delta,E_\beta(x)\}
+\]
+along growing cubes of integer side, with no growth assumption on $c$. The conclusion holds simultaneously for all temperatures in a bounded inverse-temperature interval in a fixed eigenbasis.
+\end{theorem}
+
+The scale $B_s$ has two sources. Replacing the finite pressure by its limit costs a boundary term. Even at the exact finite pressure, H\"older's inequality can lose a logarithm in the log score. We bound that loss by sweeping a swap through two copies of the system. Section~\ref{sec:sharp} shows how much of it is unavoidable for independent spins.
+
+\subsection{The rank cost at a tilted mean}
+
+For a positive probability vector $\pi$ write
+\begin{align*}
+ f_\pi(a)&=-\log\Phi_{e^a}(\pi)^2,
+ & K_\pi(t)&=(1+t)\log\sum_i\pi_i^{1/(1+t)},\\
+ E_\pi(a)&=\max_{0\le t\le1}\{ta-K_\pi(t)\},
+ & \Delta(\pi)&=\sup_{a\in\mathbb R}\{ f_\pi(a)-E_\pi(a)\}.
+\end{align*}
+For Gibbs weights $E_\pi=E_{\Lambda,\beta}$. H\"older's inequality with exponents $2/(1+t)$ and $2/(1-t)$ gives $f_\pi\ge E_\pi$. Indeed feasible $z$ satisfy $\|z\|_{2/(1-t)}\le e^{-ta/2}$ by interpolation. Both $f_\pi$ and $E_\pi$ are nondecreasing and $1$-Lipschitz. For $f_\pi$ use nesting of the feasible sets and scale any witness by $e^{-h/2}$ as $a$ increases by $h\ge0$.
+
+For each $0\le t\le 1$ tilt $\pi$ to $\rho_i=\pi_i^{1/(1+t)}/\sum_j\pi_j^{1/(1+t)}$. Let $S=-\log\rho_i$ under $\rho$ and $a_t=\E_\rho S=K_\pi'(t)$. The function $K_\pi$ is convex, with $K_\pi''(t)=\operatorname{Var}_\rho(S)/(1+t)$. The largest gap can be sought at $a_t$. If the maximizing $t$ for a given budget is interior, the budget equals $a_t$. If $a\le a_0$, then $E_\pi(a)=0$ and $f_\pi(a)\le f_\pi(a_0)$. If $a\ge a_1$, then $E_\pi$ grows with slope one and $f_\pi$ grows at most that fast.
+
+Set $X=S-a_t$. Substituting $z_i=\sqrt{\rho_i}\,u_i$ in~\eqref{phi} gives the exact formula
+\begin{equation}\label{eq:tilt}
+ R_t:=e^{(E_\pi(a_t)-f_\pi(a_t))/2}
+ =\max\left\{\E_\rho [u e^{-tX/2}]:0\le u\le e^{X/2},\ \E_\rho u^2\le1\right\}.
+\end{equation}
+In particular, take $u=\min(1,e^{X/2})$. If $M=\rho\{|X|\le D\}$, then
+\begin{equation}\label{eq:clip}
+ f_\pi(a_t)-E_\pi(a_t)\le D-2\log M .
+\end{equation}
+This is useful even when a typical measurement misses the window by a macroscopic distance.
+
+\subsection{A spectral window from a moving swap}
+
+On a tensor product of $V$ finite-dimensional sites let $H$ be a scalar plus a sum of self-adjoint terms of norm at most $J$, each on at most $k$ sites, with at most $g$ terms incident to each site. Take $J,g,k\ge1$. Order the sites. Write $w$ for the largest number of terms meeting both a prefix and its complement. Minimizing $w$ over orders gives the cutwidth of the interaction hypergraph, counting multiplicities. Let $\mu$ be the law of the measured energy under $e^{-H}/\Tr e^{-H}$.
+
+\begin{theorem}[One-sided spectral window]\label{th:window}
+Set $m=\lceil\log_2(16V)\rceil$, $D=4J(g+gkm)$ and $W=8J(w+gkm)$. For every $a\in\mathbb R$,
+\begin{align}
+ \mu((a-D,a])&\ge \frac{3e^{-W}}{4V}\,\mu((-\infty,a])\mu((a,\infty)),\label{eq:left}\\
+ \mu([a,a+D))&\ge \frac{3e^{-W}}{4V}\,\mu((-\infty,a))\mu([a,\infty)).\label{eq:right}
+\end{align}
+No translation invariance or correlation decay is required.
+\end{theorem}
+
+The commutator estimate below follows the energy-locality method of Arad, Kuwahara and Landau~\cite{AKL}. We use one energy for the crossing and a different, nearly conserved energy to compare Gibbs weights. This gives a lower bound at every cut of the energy axis. The problem of comparing local reductions of two ensembles~\cite{Tasaki} asks for different information.
+
+\begin{proof}
+On two copies put $T=H_1+H_2$. Let $S_i$ swap copies at sites $1,\ldots,i$, with $S_0=I$. Then $U_{i+1}=S_{i+1}S_i$ swaps one site. First group the two copies of each interaction into a single term of $T$. Only terms meeting both sides of the cut can fail to commute with $S_i$. Expanding the nested commutator therefore gives
+\[
+ \|\operatorname{ad}_T^m(S_i)\|_{\op}
+ \le (4J)^m\prod_{\ell=0}^{m-1}(w+gk\ell),\qquad
+ \operatorname{ad}_T(B)=TB-BT .
+\]
+Indeed the next term must cross the cut or meet one of the at most $k\ell$ physical sites touched by earlier terms. Otherwise it commutes with $S_i$ and with every earlier term. Each grouped term has norm at most $2J$. For a unit eigenvector $v$ of $T$ of energy $E$, the vector $(T-E)^m S_i v$ equals $\operatorname{ad}_T^m(S_i)v$. With $J_E=\mathbf 1_{\{|T-E|\le W\}}$ and $\varepsilon=(16V)^{-1}$ we obtain
+\begin{equation}\label{eq:leak}
+ \|(I-J_E)S_i v\|\le \big(4J(w+gkm)/W\big)^m\le\varepsilon .
+\end{equation}
+
+For $P=\mathbf 1_{\{H_1>a\}}$ and $Q=\mathbf 1_{\{H_1\le a-D\}}$ the single-site estimate is
+\begin{equation}\label{eq:single}
+ \|P U_{i+1}Q\|_{\op}\le\big(2J(g+gkm)/D\big)^m\le\varepsilon .
+\end{equation}
+To see this for entire spectral subspaces, restrict $H_1$ to their ranges, writing $A$ for the upper and $B$ for the lower restriction. Empty ranges are trivial. The inverse of $Y\mapsto AY-YB$ has norm at most $1/D$ on operators, since it maps $Z$ to
+\[
+ \int_0^\infty e^{-s(A-a)} Z e^{s(B-a)}\,ds .
+\]
+Apply the inverse $m$ times to $P\operatorname{ad}_{H_1}^m(U_{i+1})Q$. In this expansion at most $g$ terms meet the initial site, and each commutator costs at most $2J$.
+
+Choose a product eigenvector $v$ of energies $E_1\le a<E_2$, put $E=E_1+E_2$ and $\psi_i=S_i v$. The numbers $p_i=\|P\psi_i\|^2$ satisfy $p_0=0$, $p_V=1$. Let $B_0=I-P-Q$, the projection on the left window. By~\eqref{eq:single},
+\[
+ \sqrt{p_{i+1}}\le\|(P+B_0)\psi_i\|+\varepsilon .
+\]
+Squaring and using~\eqref{eq:leak} and $[B_0,J_E]=0$ gives
+\[
+ p_{i+1}\le p_i+\|B_0 J_E\psi_i\|^2+2\varepsilon+2\varepsilon^2 .
+\]
+Hence $\sum_{i=0}^{V-1}\|B_0 J_E S_i v\|^2\ge3/4$.
+
+Sum over these input vectors with weight $e^{-E}/(\Tr e^{-H})^2$. For every contributing output eigenpair $v'$ with total energy $F$, the input weight is at most $e^W e^{-F}/(\Tr e^{-H})^2$. After this replacement, discard the input restrictions. For each $i,v'$ the sum of $|\langle v',S_i v\rangle|^2$ over a full input basis equals one. The weighted sum is thus at most $V e^W\mu((a-D,a])$, proving~\eqref{eq:left}. Start instead with $E_1\ge a>E_2$, use the lower projection $\mathbf 1_{\{H_1<a\}}$, and interchange the upper and lower blocks in~\eqref{eq:single} by taking adjoints. The same input weights give~\eqref{eq:right}.
+\end{proof}
+
+\begin{corollary}[Finite graphs]\label{cor:width}
+For the normalized spectrum $\pi$ of $e^{-H}$,
+\[
+ 0\le\Delta(\pi)\le C_{J,g,k}\big(w+\log(2V)\big).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:window} to $H/(1+t)$ plus the scalar log partition function, whose eigenvalues are the surprisals $S$ under $\rho$. Their range is at most $2JgV$. If $M=\rho\{|S-a_t|\le D\}<1/2$, one of the two remote tails has mass at least $1/4$. It contributes at least $D/4$ in absolute centered first moment, so the opposite strict half-line has mass at least $D/(8JgV)$. Thus~\eqref{eq:left} gives $M\ge 3D e^{-W}/(128Jg V^2)$. If $M\ge1/2$ no such estimate is needed. Use~\eqref{eq:clip} and the endpoint argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:therm}]
+Sweep the cube one layer at a time. Each crossing term touches the bounded-width slab at the current layer, so $w=O(V^{1-1/s})$, including $w=O(1)$ on a chain. Apply Corollary~\ref{cor:width} to $H=\beta G_\Lambda$ to get the first bound of~\eqref{rankrate}.
+
+For completeness, tile an arbitrarily large cube by cubes of side $\ell$, leaving a vanishing fraction of sites for fixed $\ell$. Deleting interblock and leftover interactions costs per site at most $C_4/\ell+o(1)$ in operator norm. The omitted sites add a vanishing contribution to log partition function per site. Weyl's bound puts both the limsup and liminf in~\eqref{press} within $C_4 u/\ell$ of the side-$\ell$ pressure per site. Letting $\ell$ increase proves existence and gives the same bound for its difference from the limit. Substitution in~\eqref{exp} at $\ell=V^{1/s}$ proves the second bound in~\eqref{rankrate}. Theorem~\ref{th:main} now gives~\eqref{rate}. The exceptional probabilities are summable since $b=q^V$. The first Borel--Cantelli lemma and the Lipschitz bound for $E_\beta$ prove the almost sure assertion, without independence between volumes.
+\end{proof}
+
+\section{The worst rank for independent spins}\label{sec:sharp}
+
+The logarithmic loss on a chain already occurs without interactions. Its maximum lies in a narrow region of tilts approaching one. We compute both the location and the additive constant, with no nonlattice condition.
+
+\begin{theorem}[Sharp rank gap]\label{th:sharp}
+Consider a sequence of positive laws $\pi$, with notation as in~\eqref{eq:tilt}. Let $\sigma_t^2=\operatorname{Var}_\rho(S)$, $v=\sigma_1^2\to\infty$, and $\ell=\log v$. Suppose, uniformly in $t\in[0,1]$, that
+\begin{enumerate}
+ \item $c v\le\sigma_t^2\le C v$ and $\sigma_t^2/v=1+O(1-t)$,
+ \item the distribution function of $X/\sigma_t$ differs from the standard normal distribution function by at most $C/\sqrt v$.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:sharp}
+ \Delta(\pi)=\log v-2\log\log v+\log(8\pi_{\rm c})-2+O(1/\log v),
+\end{equation}
+where $\pi_{\rm c}=3.14159\ldots$ denotes the circle constant. Every maximizing tilt $t_*$ satisfies $(1-t_*)\ell\to4$. More precisely, uniformly on compact subintervals of $0<\lambda<\infty$,
+\begin{equation}\label{eq:profile}
+ \frac{\sqrt{2\pi_{\rm c} v}}{\ell}\,R_{1-\lambda/\ell}
+ =\frac{2}{\lambda}e^{\lambda/4}+O(1/\ell).
+\end{equation}
+For each fixed $0<t<1$ one has $f_\pi(a_t)-E_\pi(a_t)=\tfrac12(1+t)\ell+O_t(1)$.
+\end{theorem}
+
+\begin{proof}
+Every unit interval has probability $O(1/\sqrt v)$, by the two hypotheses. Put $h=\ell/2$ and fix $B>0$ large enough that
+\[
+ \E_\rho[e^X\mathbf 1_{\{X\le h-B\}}]\le C_1 e^{h-B}/\sqrt v\le1 .
+\]
+The first bound follows by summing unit intervals to the left. Thus $u=e^{X/2}\mathbf 1_{\{X\le h-B\}}$ is feasible. For any feasible $u$ use the cap up to $h$ and Cauchy--Schwarz above $h$. Writing $A_t(s)=\E_\rho[e^{(1-t)X/2}\mathbf 1_{\{X\le s\}}]$ gives
+\begin{equation}\label{eq:trap}
+ A_t(h-B)\le R_t\le A_t(h)+
+ \left(\E_\rho[e^{-tX}\mathbf 1_{\{X>h\}}]\right)^{1/2}.
+\end{equation}
+For $t\ge1/2$ the final term is $O(e^{-th/2}v^{-1/4})$, by summing to the right.
+
+Take $t=1-\lambda/\ell$ with $\lambda$ in a fixed compact subinterval of $(0,\infty)$. The last term in~\eqref{eq:trap} is $O(1/\sqrt v)$. For $s=h$ or $h-B$, replacing $X$ in $A_t(s)$ by a centered normal of variance $\sigma_t^2$ costs $O(1/\sqrt v)$, by integration by parts since the test function has variation at most $2e^{\lambda/4}$. After $x=\ell y$ the normal integral equals
+\[
+ \frac{\ell}{\sqrt{2\pi_{\rm c}}\sigma_t}
+ \int_{-\infty}^{s/\ell}
+ e^{\lambda y/2}e^{-\ell^2y^2/(2\sigma_t^2)}\,dy .
+\]
+Replacing the second exponential by one costs $O(\ell^2/v)$ inside the integral, by $1-e^{-z}\le z$. Moving the endpoint to $1/2$ costs $O(1/\ell)$, and $\sigma_t/\sqrt v=1+O(1/\ell)$. This proves~\eqref{eq:profile}.
+
+For completeness, no minimizing tilt escapes this scale. For any fixed $a<b$ the probability of $a\ell<X\le b\ell$ is at least $c_1(b-a)\ell/\sqrt v$ for sufficiently large $v$, with $c_1$ independent of $a,b$. This follows by subtracting the normal approximation at the two endpoints. When $\lambda=(1-t)\ell\to\infty$, use $(a,b)=(1/4,1/3)$ in $A_t(h-B)$ to gain a factor at least $e^{\lambda/8}$. When $\lambda\to0$, use $(-K,0)$ for each fixed $K>0$ to gain a factor $K e^{-\lambda K/2}$ in the lower bound for $R_t\sqrt v/\ell$. This rules out either escape by comparison with $\lambda=4$. The profile has its unique minimum $e/2$ at $4$. Minimizing~\eqref{eq:profile} and taking $-2\log$ gives~\eqref{eq:sharp}.
+
+For fixed $0<t<1$ the upper bound in~\eqref{eq:trap} is $O_t(v^{-(1+t)/4})$ by geometric sums on both sides. In the lower bound retain just $h-B-D_0<X\le h-B$ for a large fixed $D_0$. The normal mass is at least $c_2D_0/\sqrt v$ for large $v$, so the approximation error at the two endpoints leaves at least $c_3/\sqrt v$ when $D_0$ is chosen large enough. This gives the matching power.
+\end{proof}
+
+\begin{corollary}[Independent spins]\label{cor:prod}
+Theorem~\ref{th:sharp} applies to any product of positive finite laws whose single-site log probabilities have uniformly bounded oscillation and whose $v$ diverges. In particular for $V$ copies of a fixed nonuniform positive law $p$, use $v=V\operatorname{Var}_{r}(-\log r)$ where $r_i=\sqrt{p_i}/\sum_j\sqrt{p_j}$.
+\end{corollary}
+\begin{proof}
+The tilt preserves independence. At one site put $Y=-\log p_i$, $\alpha=1/(1+t)$, and take expectation under weights proportional to $e^{-\alpha Y}$. Its variance contribution is $\alpha^2\operatorname{Var}_\alpha Y$. Differentiating $\operatorname{Var}_\alpha Y$ with respect to $\alpha$ gives minus the third centered moment, bounded in absolute value by the oscillation times the variance. Thus $|d\sigma_t^2/dt|\le C\sigma_t^2$, proving the first hypothesis by integration. The sum of third absolute centered moments of the site surprisals is likewise at most $C\sigma_t^2$. Apply the Berry--Esseen theorem for independent summands~\cite{BE}.
+\end{proof}
+
+For $b=d=q^V$, $c=q^j$, $r=q^{2V-j}$, $0\le j\le V$, the budgets $\log L$ form a grid of spacing $2\log q$ up to $\log b$. Every entropy budget is within $2\log q$ of this grid. The blind term is inactive there. Both $f_\pi$ and $E_\pi$ are $1$-Lipschitz. Thus the largest discrepancy between $-\log F$ and $E_\pi(\log L)$ on the grid is $\log V-2\log\log V+O(1)$ for the fixed product law, almost surely along growing volumes. Here the bounded term may depend on $p$. Theorem~\ref{th:main} contributes an unknown bounded error, so the explicit constant in~\eqref{eq:sharp} concerns the rank functional alone.
+
+\section{Choosing the preparation after the draw}\label{sec:adaptive}
+
+Theorem~\ref{th:main} covers all joint distributions of the Schmidt weights and the Haar unitary in a fixed basis. Changing the eigenvectors as well raises a different question. For example, can one optimize the couplings of a noncommuting spin system after seeing the unitary? A finite covering argument gives the same comparison in that setting.
+
+\begin{theorem}[Families of preparations]\label{th:adaptive}
+Let $\mathcal R$ be a prescribed set of density operators on $B$. Suppose that their positive square roots admit a Hilbert--Schmidt net of radius $\eta=(1000d^2)^{-1}$ with $M$ centres in the family. With probability at least
+\[
+ 1-2M e^{-20d\sqrt b}
+\]
+the comparison~\eqref{main} holds with $C_0=22000$ for every $\rho\in\mathcal R$, with $\lambda$ its spectrum and with any purification on $BB'$. In particular,~\eqref{rate} holds almost surely for all sufficiently large cubes simultaneously over all translates of bounded local interaction lists with fixed range and local dimension, a uniform norm bound on the sum of terms with each given support, and a uniform bound on $\beta$. In this assertion the list itself may be chosen after the draw, and the pressure is that of the chosen list.
+\end{theorem}
+
+\begin{proof}
+Fix a common basis and use the canonical purification with coefficients $(\sqrt{\rho})_{kj}$ on $|k,j\rangle$. Purifying unitaries on $B'$ can be absorbed by the decoder, and the Petz composite is unchanged. At each net point diagonalize $\rho$ before applying Theorem~\ref{th:main}, using right invariance of Haar measure. Retain also its proof's bound $K_\rho\ge\Phi_L(\rho)I/43$, where $\Phi_L(\rho)$ denotes the functional of its spectrum and $K_\rho=\Tr_C|H_\rho|/c$. This bound is unchanged by a unitary change of coordinates on the output. Take a union bound over the net.
+
+For $\rho,\sigma$ let $\epsilon=\|\sqrt\rho-\sqrt\sigma\|_{\HS}$. The root of the optimal Bell score changes by at most $\epsilon$. Indeed for a fixed decoder this root is the norm of the Bell projection in a common isometric implementation, and the two purified inputs differ in norm by $\epsilon$. Taking suprema preserves the bound. The ordered eigenvalue lists of $\sqrt\rho$ and $\sqrt\sigma$ differ in Euclidean norm by at most $\epsilon$ by the trace rearrangement inequality. Thus $|\Phi_L(\rho)-\Phi_L(\sigma)|\le\epsilon$ by~\eqref{phi}.
+
+By column orthogonality of $U$ the canonical matrix
+\[
+ H_\rho=\sqrt L\,((\sqrt{\rho})^{\mathsf T}\otimes I_r)S
+ \quad\text{satisfies}\quad
+ \|H_\rho-H_\sigma\|_{\HS}=\sqrt n\,\epsilon.
+\]
+For rectangular matrices $X,Y$ one has
+$\||X|-|Y|\|_{\HS}\le\sqrt2\,\|X-Y\|_{\HS}$.
+To see this, form the Hermitian dilations with off-diagonal blocks $X,X^*$ and $Y,Y^*$. Absolute value is $1$-Lipschitz in Hilbert--Schmidt norm on Hermitian matrices, by expanding in the two eigenbases and applying $||x|-|y||\le|x-y|$ to each pair of eigenvalues. Keep the lower diagonal block of the absolute dilations. Since $\|\Tr_C Z\|_{\HS}\le\sqrt c\,\|Z\|_{\HS}$, this gives
+\[
+ \|K_\rho-K_\sigma\|_{\op}\le\sqrt{2d}\,\epsilon .
+\]
+This step avoids any continuity assumption on an inverse at an eigenvalue zero.
+
+Take a centre $\sigma$ with $\epsilon\le\eta$ and put $m=\max\{d^{-1},\Phi_L(\rho)\}$. The optimal Bell root is at most $\sqrt{20000}(m+\eta)+\eta\le143m$. If $m=d^{-1}$, Lemma~\ref{lem:floor} applies directly. Otherwise
+\[
+ K_\rho\ge ((m-\eta)/43-\sqrt{2d}\,\eta)I\ge(m/50)I .
+\]
+The Petz argument in Theorem~\ref{th:main} now gives the result.
+
+For the spin assertion write the dimensionless Hamiltonian as $A$. The map $A\mapsto e^{-A/2}/\|e^{-A/2}\|_{\HS}$ is Lipschitz from operator norm to Hilbert--Schmidt norm with constant $1/2$. Indeed, the derivative of the unnormalized numerator in direction $D$ is
+\[
+ -\tfrac12\int_0^1 e^{-(1-v)A/2}D e^{-vA/2}\,dv.
+\]
+Schatten H\"older with exponents $2/(1-v),\infty,2/v$ bounds its Hilbert--Schmidt norm by $\|D\|_{\op}\|e^{-A/2}\|_{\HS}/2$. Differentiating normalization projects onto the tangent space in the real Hilbert space and divides by the norm.
+
+There are at most $C V$ local matrices of bounded size and norm, even allowing a different local term at each site. Combine terms with identical support and impose a uniform bound on the combined norm. Cover each matrix to operator accuracy $\eta/(C V)$ by a finite-dimensional ball net. Taking one actual representative per occupied cell gives a net of the required radius for the normalized square roots, with $\log M=O(V\log(2Vd))$. The exceptional probabilities are summable for $b=q^V$, uniformly in $d\ge1$. The constants in the cut and tiling bounds are uniform under the stated restrictions. Translation invariance is only used to pass to the pressure in~\eqref{press}.
+\end{proof}
+
+\section{Recovering thermodynamic information}\label{sec:inv}
+
+One can approximate every $x\in[0,\log q]$ to within $2\log q/V$ with $d=b=q^V$, $c=q^{\lfloor V(1+x/\log q)/2\rfloor}$ and $r=db/c$. Indeed $L=c^2/b$. In this family the floor in~\eqref{rate} is inactive since $P_\beta\ge0$ and $E_\beta(x)\le x$. Thus the following inverse needs only rates attainable by the recovery experiments.
+
+\begin{corollary}[Inversion and coexistence]\label{cor:inv}
+For $0\le t\le1$,
+\begin{equation}\label{inverse}
+ (1+t)p(\beta/(1+t))-p(\beta)
+ =\max_{0\le x\le\log q}\{tx-E_\beta(x)\}.
+\end{equation}
+Uniform errors in the exponents change the right side by at most the same uniform error. At $0<t_0<1$ write $u_0=\beta/(1+t_0)$. The maximal interval of $x$ with supporting slope $t_0$ for $E_\beta$ is
+\begin{equation}\label{interval}
+ [p(u_0)-u_0p'_+(u_0),\ p(u_0)-u_0p'_-(u_0)].
+\end{equation}
+In particular a jump in the energy density is equivalent to a nondegenerate affine segment with this slope. Its length is $u_0(p'_+(u_0)-p'_-(u_0))$.
+\end{corollary}
+\begin{proof}
+In finite volume the analogue of $P_\beta$ is convex by the perspective formula for a convex function. Its derivative is the Gibbs entropy per site at $\beta/(1+t)$, in $[0,\log q]$. These slope bounds and convexity pass to the limit. Every $t$ therefore admits a supporting slope $x$ in this range, also at the endpoints by one-sided limits. Such a slope gives equality in $tx-E_\beta(x)\le P_\beta(t)$. The error bound follows by taking maxima. At $t_0$ the left and right derivatives of $P_\beta$ are the two endpoints of~\eqref{interval}, in the stated order since $\beta/(1+t)$ decreases. The supporting slope condition is equivalent to attainment by $t_0$ in~\eqref{exp}, proving the assertion.
+\end{proof}
+
+For a fixed $\beta$, formula~\eqref{inverse} gives $p(u)/u-p(\beta)/\beta$ throughout $[\beta/2,\beta]$ upon division by $\beta$. Varying $\beta$ joins these intervals and determines $p$ up to a linear term in $u$, exactly the freedom to add a scalar energy per site to the Hamiltonian.
+
+\begin{corollary}[Finite inversion]\label{cor:grid}
+For each cube use $d=b=q^V$ and $c=q^j$ for $\lceil V/2\rceil\le j\le V$, with $r=db/c$. Let $x_j=(2j/V-1)\log q$ and let $F_j$ be any one of the six scores. Eventually almost surely, uniformly in $0\le t\le1$,
+\[
+ \left|\max_j\{t x_j+V^{-1}\log F_j\}-P_\beta(t)\right|
+ \le C B_s(V)/V .
+\]
+An additional error bounded by $\epsilon$ in each measured normalized log score increases the upper bound by at most $\epsilon$.
+\end{corollary}
+\begin{proof}
+Take a union bound in Theorem~\ref{th:therm} over the at most $V+1$ experiments. The resulting exceptional probabilities are summable. The blind bound is inactive at these ranks. The grid approximates every point of $[0,\log q]$ within $2\log q/V$, and $E_\beta$ is $1$-Lipschitz. Apply~\eqref{inverse}, using that the maximum changes by at most the largest absolute perturbation.
+\end{proof}
+
+\begin{corollary}[Planar Potts example]\label{cor:potts}
+Take the classical square-lattice Hamiltonian $G_\Lambda=-\sum_{\{i,j\}}\mathbf1_{\sigma_i=\sigma_j}$ on nearest-neighbour edges with $q\ge5$ colours. Put $u_c=\log(1+\sqrt q)$. For every $u_c<\beta<2u_c$ the recovery exponent of the preceding family has an affine interval of positive length with slope $\beta/u_c-1$. For $q=5$ and $\beta=3u_c/2$ the slope is $1/2$.
+\end{corollary}
+\begin{proof}
+At $u_c$ the infinite-volume wired and free random-cluster laws differ by Duminil-Copin et al.~\cite[Theorem~1.2]{DC}. The wired law stochastically dominates the free law by the random-cluster comparison inequality~\cite{Grimmett}. In an ordered coupling, equality of all single-edge means would force the configurations to agree almost surely. Translation and rotation invariance thus give a strictly larger edge density for the wired law.
+
+For clarity, the partition functions with free and monochromatic boundary have the same pressure since changing the boundary costs $O(|\partial\Lambda|)$ in the logarithm. Their derivatives per site at $u_c$ converge to twice the respective infinite-volume open-edge probabilities divided by $1-e^{-u_c}$. Indeed, in the Edwards--Sokal coupling an equal-colour edge is opened with probability $1-e^{-u_c}$ and every unequal-colour edge is closed~\cite{Grimmett}. For an edge at distance at least $k$ from the boundary, domain monotonicity bounds its free or wired mean between the corresponding infinite-volume mean and the mean in the box of radius $k$ around that edge. Send the volume to infinity and then $k$ to infinity. Boundary edges contribute $o(V)$. By the supporting-line inequality each limiting derivative is a subgradient of $p$ at $u_c$. They differ, so~\eqref{interval} has positive length.
+\end{proof}
+
+The affine segment describes the decay of the best recovery score in a model with an equilibrium preparation and independent Haar dynamics. When the exponent vanishes, the estimate alone gives no rate of approach to perfect recovery. It gives no decoding complexity bound.
+
+\section{Questions suggested by the bounds}
+
+The algorithmic content of Theorem~\ref{th:main} depends on access to the Petz decoder. Can small circuits implement a comparable decoder on ensembles with a physical locality constraint? The proof needs a norm estimate on all subsets at once. A version at finite design order would clarify which part of the Haar hypothesis is essential.
+
+On a finite graph the spectral window of Theorem~\ref{th:window} has width of order $\log V$. Can it be reduced to a constant at the same cost in the exponent? A second problem is to determine the actual rank correction at phase coexistence. The comparison with cutwidth gives only an upper bound. A matching lower bound would have to control the contribution of energies outside the window as well.
+
+For independent spins the width relevant to~\eqref{eq:profile} is logarithmic. Which interacting models admit the same profile? A normal approximation with an extra power of $\log V$ in its error need not resolve the probabilities used in that proof.
+
+\section*{Acknowledgments and funding}
+The author acknowledges the \href{https://github.com/yspennstate/math-brain-public}{Math Brain research collection} and the \href{https://github.com/yspennstate/brain-framework-public}{Brain framework}, in particular the earlier partial-trace study~\cite{YS}. His research programme has received support from the European Research Council under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud has provided computational resources through its education credits programme (credit 530550103).
+
+\paragraph{Declaration of competing interest.}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\paragraph{Code and data availability.}
+The proofs are analytic. The accompanying source includes finite checks of the formulas and an audit record in \texttt{PROVENANCE.md}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Yitzchak Shmalo directed the research programme and proposed connecting probability, entropy and prior work in Math Brain. OpenAI Codex developed the comparison, the pressure argument and the inverse formula using~\cite{YS,RFWG}, and drafted the proofs. OpenAI Codex sessions connected to the Brain research library developed the simultaneous bound, the two-copy spectral estimate, the sharp product calculation, the preparation argument and the finite inversion result. Other sessions checked parts of the proofs and suggested the squared-probability estimate. The accompanying provenance record distinguishes the contributions and the checks performed. The recovery identity in Lemma~\ref{lem:opt} is due to Picozzi~\cite{Picozzi}.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{AKL} I. Arad, T. Kuwahara and Z. Landau. Connecting global and local energy distributions in quantum spin models on a lattice. \emph{J. Stat. Mech.} (2016), 033301. \arx{1406.3898}.
+\bibitem{BE} R. Vershynin. Two friendly proofs of the Berry--Esseen theorem. \arx{2602.06234}.
+\bibitem{Tasaki} H. Tasaki. On the local equivalence between the canonical and the microcanonical distributions for quantum spin systems. \emph{J. Stat. Phys.} 172 (2018), 905--926. \arx{1609.06983}.
+\bibitem{BK} H. Barnum and E. Knill. Reversing quantum dynamics with near-optimal quantum and classical fidelity. \emph{J. Math. Phys.} 43 (2002), 2097--2106.
+\bibitem{DC} H. Duminil-Copin, M. Gagnebin, M. Harel, I. Manolescu and V. Tassion. Discontinuity of the phase transition for the planar random-cluster and Potts models with $q>4$. \arx{1611.09877}.
+\bibitem{Grimmett} G. Grimmett. \emph{The Random-Cluster Model}. Springer, 2006, Chapters 1 and 4.
+\bibitem{HP} P. Hayden and J. Preskill. Black holes as mirrors: quantum information in random subsystems. \emph{JHEP} 09 (2007), 120. \arx{0708.4025}.
+\bibitem{HKMMW} M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi and A. Winter. Error exponents for entanglement concentration. \emph{J. Phys. A} 36 (2003), 527. \arx{quant-ph/0206097}.
+\bibitem{MM} E. S. Meckes and M. W. Meckes. Spectral measures of powers of random matrices. \emph{Electron. Commun. Probab.} 18 (2013), no.~78. \arx{1210.2681}.
+\bibitem{Picozzi} D. Picozzi. Fidelity determines the minimum error of quantum recovery. \arx{2611.07344}.
+\bibitem{RFWG} B. Regula, K. Fang, X. Wang and M. Gu. One-shot entanglement distillation beyond local operations and classical communication. \emph{New J. Phys.} 21 (2019), 103017. \arx{1906.01648}.
+\bibitem{YS} Y. Shmalo. From radiation entropy to optimal recovery in the Hayden--Preskill model. Unpublished research draft, 28 December 2026.
+\bibitem{Watrous} J. Watrous. \emph{The Theory of Quantum Information}. Cambridge University Press, 2018.
+\bibitem{ZX} H. Zhao and S. Xu. Petz recovery through a single polar transformation for approximate quantum error correction. \arx{2610.20515}.
+\end{thebibliography}
+
+\section*{Notation}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.53\linewidth}p{.20\linewidth}@{}}
+\toprule
+Symbol & Meaning & First definition\\
+\midrule
+$A,B,C,R$ & Diary, old system, remnant and new radiation & \S\ref{sec:model}, Def.~\ref{def:exp}\\
+$d,b,c,r$ & Their dimensions, in the same order & \S\ref{sec:model}, Def.~\ref{def:exp}\\
+$N,n,L$ & Unitary order, reshaped column count and distillation rank parameter & \S\ref{sec:model}, \eqref{dim}\\
+$\lambda_j$ & Initial squared Schmidt coefficients & \S\ref{sec:model}, Def.~\ref{def:exp}\\
+$F_B,F_W,F_\diamond$ & Bell, worst-case and diamond scores & \S\ref{sec:model}, Def.~\ref{def:scores}\\
+$\Phi_L$ & Root distillation fidelity at integer rank & \S\ref{sec:model}, \eqref{phi}\\
+$S,H$ & Reshaped unitary and weighted Kraus matrix & \S\ref{sec:proof}, \eqref{H}\\
+$G_\Lambda,V,q$ & Spin Hamiltonian, site count and local dimension & \S\ref{sec:therm}, \eqref{press}\\
+$p(u)$ & Infinite-volume log partition function per site & \S\ref{sec:therm}, \eqref{press}\\
+$x,\delta$ & Rates of $L$ and $d$ per site & \S\ref{sec:therm}, Thm.~\ref{th:therm}\\
+$P_\beta,E_\beta$ & Rescaled pressure difference and its conjugate & \S\ref{sec:therm}, \eqref{exp}\\
+$w$ & Maximum number of interactions cut by a prefix & Thm.~\ref{th:window}\\
+$f_\pi,E_\pi$ & Negative log rank score and its transform bound & \S\ref{sec:therm}, \eqref{eq:tilt}\\
+$v,\ell$ & Variance at the last tilt and its logarithm & Thm.~\ref{th:sharp}\\
+$u_c$ & Potts critical inverse temperature & \S\ref{sec:inv}, Cor.~\ref{cor:potts}\\
+\bottomrule
+\end{tabular}
+\end{document}
